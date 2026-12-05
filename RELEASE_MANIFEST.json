@@ -1,0 +1,452 @@
+{
+  "project": "POLO AI",
+  "version": "1.0.0",
+  "release_name": "Project Backup & Restore",
+  "based_on": "0.8.0",
+  "acceptance": {
+    "pytest": "64 passed",
+    "compileall": "passed",
+    "live_ollama": "not verified",
+    "live_comfyui_gpu": "not verified",
+    "video_generation": "not verified"
+  },
+  "changes": [
+    "versioned project backup export/import",
+    "atomic validated restore",
+    "duplicate-backup protection",
+    "existing-project overwrite protection",
+    "jobs excluded from restoration",
+    "backup API endpoints",
+    "backup regression tests"
+  ],
+  "release": "POLO AI v1.0.0 - Final Software Intelligence Release",
+  "status": "verified_software_release",
+  "claims": {
+    "implemented": [
+      "project backup and restore",
+      "durable jobs",
+      "persistent character canon",
+      "World Bible",
+      "structured story planning",
+      "review and repair",
+      "specialist agent contracts",
+      "persistent Story State",
+      "project-scoped context retrieval",
+      "ComfyUI adapter",
+      "FFmpeg assembly",
+      "API authentication"
+    ],
+    "not_claimed": [
+      "POLO-trained language model",
+      "POLO-trained video model",
+      "training from scratch",
+      "vision-based generated-video verification",
+      "real GPU inference in this release environment"
+    ]
+  },
+  "test_count": 68,
+  "verification": [
+    "pytest: 68 passed",
+    "python -m compileall: passed",
+    "smoke_test.sh: passed",
+    "release extracted and re-tested"
+  ],
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "f8c61bb0bd83c19d2b2e4e51ce3c7255951e3147ddf046f8597603b8e00f2e79"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "0139f9841b3210efbbda1f8d4179be35002a8065de50df80cbcfa61891c168b0"
+    },
+    {
+      "path": "BUILD_VERIFICATION.md",
+      "sha256": "6a34c1ea182eb20157fe570dc59f4db7717822c138da8340ae93769382a1b2c5"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "92460ef39eec7e3cac0479451a8c29fc4e6236f5fbf12287f6af43dcc3a53925"
+    },
+    {
+      "path": "MIGRATION_FROM_V02.md",
+      "sha256": "5ead3353a4a82bc3fb40af04003e3a2f530ffa6a53ebd74cde40ae8f79212c2f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a7ecc9a9f6c74d16e4ad56dbd53b024634d9c2991daa92d995f2657a2686daf4"
+    },
+    {
+      "path": "V04_RELEASE_NOTES.md",
+      "sha256": "fd746e3957d91d43651b244db7c9fb9dc02ef1a663e6b6f9ab04f5074e40e7f3"
+    },
+    {
+      "path": "V05_RELEASE_NOTES.md",
+      "sha256": "80ad4b01cc03544b3dbb5f171e1bcb2aac60b58aee740857001428ab8f8dc27d"
+    },
+    {
+      "path": "V06_RELEASE_NOTES.md",
+      "sha256": "871543289d34ebf8308434f7f040c65ae80d49fa92b835040260739b5ca75888"
+    },
+    {
+      "path": "V07_RELEASE_NOTES.md",
+      "sha256": "c879d96f99ecbdf4769dc006a339e996c87166af00e43ab5c8a17bb91ecd548c"
+    },
+    {
+      "path": "V08_RELEASE_NOTES.md",
+      "sha256": "47d3b67d491e71d1bd8b7f9b8898b1cefc34856b46e4c0fd2caf76dd43eb5768"
+    },
+    {
+      "path": "V09_RELEASE_NOTES.md",
+      "sha256": "a251aae332123c583b42dc8733ca541d65551db8a84d10737d8d7b57e291cc56"
+    },
+    {
+      "path": "V10_RELEASE_NOTES.md",
+      "sha256": "3dadc3dc95108ea17191894e6a94d777b34aba56a2a3d1a430f6d0fc7970dd7d"
+    },
+    {
+      "path": "data/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/polo.sqlite3",
+      "sha256": "fbb0719bd96d882dea9b5fbe9783bad0e6d5c9160f90a03a7997d5f665bf151d"
+    },
+    {
+      "path": "models/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/21f0e6d3-ba04-4187-b11b-78d9e7977859_two_scene_adventure.manifest.json",
+      "sha256": "0c5f168d4b2b9a4e341e35099db8b7d513f9fae3421f94deca5716b2ec9e234d"
+    },
+    {
+      "path": "outputs/31650939-ddff-4c4e-ac71-96a22a2cd984_two_scene_adventure.manifest.json",
+      "sha256": "0c5f168d4b2b9a4e341e35099db8b7d513f9fae3421f94deca5716b2ec9e234d"
+    },
+    {
+      "path": "outputs/64c8418b-71c5-45fa-ab5f-d8c35ad8bc6a_two_scene_adventure.manifest.json",
+      "sha256": "0c5f168d4b2b9a4e341e35099db8b7d513f9fae3421f94deca5716b2ec9e234d"
+    },
+    {
+      "path": "outputs/903a57fc-72aa-41ff-98b7-abca409b8d48_two_scene_adventure.manifest.json",
+      "sha256": "0c5f168d4b2b9a4e341e35099db8b7d513f9fae3421f94deca5716b2ec9e234d"
+    },
+    {
+      "path": "outputs/a9b1956e-9dc6-4b8f-97c7-52793edb038a_two_scene_adventure.manifest.json",
+      "sha256": "0c5f168d4b2b9a4e341e35099db8b7d513f9fae3421f94deca5716b2ec9e234d"
+    },
+    {
+      "path": "outputs/ab01deb2-2e07-40b3-84d1-204307bcc63e_two_scene_adventure.manifest.json",
+      "sha256": "0c5f168d4b2b9a4e341e35099db8b7d513f9fae3421f94deca5716b2ec9e234d"
+    },
+    {
+      "path": "outputs/d9f3268b-e4ef-428b-82fc-433bad79b746_two_scene_adventure.manifest.json",
+      "sha256": "0c5f168d4b2b9a4e341e35099db8b7d513f9fae3421f94deca5716b2ec9e234d"
+    },
+    {
+      "path": "outputs/deb4e3b8-2c5e-488c-a1ea-2203ac19de4c_two_scene_adventure.manifest.json",
+      "sha256": "0c5f168d4b2b9a4e341e35099db8b7d513f9fae3421f94deca5716b2ec9e234d"
+    },
+    {
+      "path": "outputs/f4041ee8-f98a-4246-8275-f573a926175d_two_scene_adventure.manifest.json",
+      "sha256": "0c5f168d4b2b9a4e341e35099db8b7d513f9fae3421f94deca5716b2ec9e234d"
+    },
+    {
+      "path": "polo/__init__.py",
+      "sha256": "7decf1ac1d290674a91ec07235f4ec17f8f16ec0253212cf09120947ec3a0f21"
+    },
+    {
+      "path": "polo/__pycache__/__init__.cpython-313.pyc",
+      "sha256": "6e6113aee42b1ddbbac3ac3868588f380bb7b4b6f1819d4ab1ec7a00231b28b4"
+    },
+    {
+      "path": "polo/__pycache__/agents.cpython-313.pyc",
+      "sha256": "1eaef5e6f7c1e9265497f009b6c7c79d027048116edb8dddc92d5afc01677390"
+    },
+    {
+      "path": "polo/__pycache__/api.cpython-313.pyc",
+      "sha256": "b27cc6e4f844373f754d4afabc4955f2ce88ab465de2b99f53348790d264365a"
+    },
+    {
+      "path": "polo/__pycache__/backup.cpython-313.pyc",
+      "sha256": "6d1fbbb8acf4b2d1edffc1f33fab90654440f223e41c77b1a0277bdf820b0e1e"
+    },
+    {
+      "path": "polo/__pycache__/config.cpython-313.pyc",
+      "sha256": "4c09b51f91ade4bc735e9590aa1a9b29fee2dcad6fc92910aef92537ac9c1579"
+    },
+    {
+      "path": "polo/__pycache__/main.cpython-313.pyc",
+      "sha256": "80ca2658473b63d07ae65ea86271edddf7cd95ffcf5b36381ff8d90715c20b6c"
+    },
+    {
+      "path": "polo/__pycache__/memory.cpython-313.pyc",
+      "sha256": "c8c04e3de1ba58877a98a5ae1f3a3c961cd8ecbf67092e13ac21b2967814ebe2"
+    },
+    {
+      "path": "polo/__pycache__/ollama_client.cpython-313.pyc",
+      "sha256": "4372cd1cd86a663e2e1d23ecfa9eb5e85790dfd0a4e4475838e0864e7cd6abdf"
+    },
+    {
+      "path": "polo/__pycache__/pipeline.cpython-313.pyc",
+      "sha256": "c5c2ee7aba3ca096926958c2896cd00a53944502dacde35389f94064f63eccc9"
+    },
+    {
+      "path": "polo/__pycache__/planner.cpython-313.pyc",
+      "sha256": "4e83d5bc02de72809804e4e530523c6b877bae35bec65d858c6c84477ca2310b"
+    },
+    {
+      "path": "polo/__pycache__/schemas.cpython-313.pyc",
+      "sha256": "654ff9d6e24d9aef50e9721a010808a008ac693c66a9be2499932e8b57c3b349"
+    },
+    {
+      "path": "polo/__pycache__/service.cpython-313.pyc",
+      "sha256": "f69d98dbb9962ae7af6250012daf49bb8a48ca0ec04ae3d9ae3ecf9ea4322f71"
+    },
+    {
+      "path": "polo/__pycache__/story_state.cpython-313.pyc",
+      "sha256": "d179efea6d95ec1b4d432c2a0001ac0152392823dea258ececdf9d4b8d8a6c8a"
+    },
+    {
+      "path": "polo/__pycache__/worker.cpython-313.pyc",
+      "sha256": "7b7f7ebf2a61ddeef6fdb7e69c49a9d8c2b7a553fac481ef75543594523f4ff4"
+    },
+    {
+      "path": "polo/agents.py",
+      "sha256": "e09730f4ce390d669c6dbbf8ed7447f7285126844911662498bb96dbc871fe8d"
+    },
+    {
+      "path": "polo/ai/__init__.py",
+      "sha256": "0af6f03b027af65bbf631496ba48fd3ef82bcbe50ee53b41131cad5bb44d4895"
+    },
+    {
+      "path": "polo/ai/__pycache__/__init__.cpython-313.pyc",
+      "sha256": "17fd4d094a883046ca6316b408297be07da491a99599eebfa68f4dc34ed6cb38"
+    },
+    {
+      "path": "polo/ai/__pycache__/plan_schema.cpython-313.pyc",
+      "sha256": "193e360ba06311d254833544fc6edbdcd061fdae4c7bc540c0c28719ac478327"
+    },
+    {
+      "path": "polo/ai/__pycache__/quality.cpython-313.pyc",
+      "sha256": "bf82d962224da6a5445c01c2d5527997a1b693758bcd18885800b94b0d407ad0"
+    },
+    {
+      "path": "polo/ai/__pycache__/review.cpython-313.pyc",
+      "sha256": "c82de4107b6172b749bce8db0fd8a5786e88052dfa9176f2b2d52af1cf92726d"
+    },
+    {
+      "path": "polo/ai/plan_schema.py",
+      "sha256": "e3af89d68c4ccfc75d07694aadd4fb1302c2879460a0977030774132b6029e4d"
+    },
+    {
+      "path": "polo/ai/quality.py",
+      "sha256": "b91751cc198637b45cbe9fec0d25f52e889a02316dd3886878607cd34a212183"
+    },
+    {
+      "path": "polo/ai/review.py",
+      "sha256": "397d8c9ddc8136bf3261f8167cd0873f693a13936e2368751dced2be3f1fd7e8"
+    },
+    {
+      "path": "polo/api.py",
+      "sha256": "8c8e96e88efeadf5e36955f091e3fbd5312f6a520ffed2bdd980a6a18ad35270"
+    },
+    {
+      "path": "polo/backup.py",
+      "sha256": "da50bac4db7e38265185549267616c179281a613da80de4e0914cb98fb4d157a"
+    },
+    {
+      "path": "polo/config.py",
+      "sha256": "733437cb096a4f23c5bee845d9b64bcc661f04c47797ecd0f589baf2de6c4cf7"
+    },
+    {
+      "path": "polo/main.py",
+      "sha256": "ed4e9d897529176897569b7ac09297b8a9fae0d2f5bec384e8ae443adc67c44e"
+    },
+    {
+      "path": "polo/memory.py",
+      "sha256": "2fecc1e417540c9711c1f0eabf0d9e406cdad27393cb3a987ad5668ecb609210"
+    },
+    {
+      "path": "polo/ollama_client.py",
+      "sha256": "472250247446ab961eb29413d7df7f9207165b331d2804a242ec77a8ac9ca084"
+    },
+    {
+      "path": "polo/pipeline.py",
+      "sha256": "9e6f05e66efc0c884ca6b2d6f8aef5ea7c8ee3d81e45adffafe0ae1b2a493ab9"
+    },
+    {
+      "path": "polo/planner.py",
+      "sha256": "44d7723d48296a1615ea2332725defdeb3e4e262b98838511419fa28f576ab1a"
+    },
+    {
+      "path": "polo/schemas.py",
+      "sha256": "789c4ff3ea8cb62bd1f53b4eceaf0a835d5d918b50c03eeabace2ad253fe5029"
+    },
+    {
+      "path": "polo/service.py",
+      "sha256": "85a3d7dd02b7fbbca5bc68f3c97cf64adfa081593ee00e4cda597d062961e888"
+    },
+    {
+      "path": "polo/story_state.py",
+      "sha256": "da34c65337ebcfd27372e6cbb024e99262edec251daf64a5ac07626c598b0e9e"
+    },
+    {
+      "path": "polo/video/__init__.py",
+      "sha256": "18b6cf55f2509606d9b6d335dd764df9519f163c5296b195eb5f52f5c534c17f"
+    },
+    {
+      "path": "polo/video/__pycache__/__init__.cpython-313.pyc",
+      "sha256": "6b7d53e4fa3d1119cf3490d1920e805f165e8dbe8b34a08f6ccb926677c02867"
+    },
+    {
+      "path": "polo/video/__pycache__/comfyui.cpython-313.pyc",
+      "sha256": "00b0ec84fd2302ac08a581cfc4893401165dbcc100dd360f6f51be09cc5804b1"
+    },
+    {
+      "path": "polo/video/comfyui.py",
+      "sha256": "a3dfcb4eaf23689f7363059f0701b0e218a48c564d5c9bb731fcaf72d88080c0"
+    },
+    {
+      "path": "polo/worker.py",
+      "sha256": "9c6109e60de4669109feafa61ffc73cdf7ab93b2e4bf9362b707e0fd2f694427"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "d7c952e96006859d04ca6beffa49783027d32edfa6e254bcbca20a8d33675106"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "b7d59cbf3e551aa66ad4ddf6a1c5a13c827a5808ba630c03ca009857872bea11"
+    },
+    {
+      "path": "scripts/check_local_runtime.py",
+      "sha256": "bbf74214cba6a3ab6d317d98ee725026a117bba47d2e7e6669b0a802a5990913"
+    },
+    {
+      "path": "scripts/smoke_test.sh",
+      "sha256": "d32c793feebcb1c67bf3c563d1604a5ca0fbbd2491a842d3bda549ea33be4a7c"
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/__pycache__/__init__.cpython-313.pyc",
+      "sha256": "574f0a13d43058d94303e927cb3477c8b3fbe0012b815e0cfed34b45a1e7cf04"
+    },
+    {
+      "path": "tests/__pycache__/conftest.cpython-313-pytest-9.0.2.pyc",
+      "sha256": "7686e35eb4170d3627bfc715d8ce5c7d6976688be2f0a8fc5bf2794da293b1d5"
+    },
+    {
+      "path": "tests/__pycache__/helpers.cpython-313.pyc",
+      "sha256": "bc0ecc215d51f260655bc8116c548740cf2898f73ea7a80da1a35c692b4d63ad"
+    },
+    {
+      "path": "tests/__pycache__/test_api.cpython-313-pytest-9.0.2.pyc",
+      "sha256": "dc25ad058e585f231718d77a03c3d9df37679a1b62b29be281650b42d409d6de"
+    },
+    {
+      "path": "tests/__pycache__/test_backup.cpython-313-pytest-9.0.2.pyc",
+      "sha256": "fbace3771a909f58a59f5dbda858952440eefa5674e2e6bce78c873beaf47f70"
+    },
+    {
+      "path": "tests/__pycache__/test_intelligence.cpython-313-pytest-9.0.2.pyc",
+      "sha256": "162bcaa1c8becc849a7993b1b8d22c0f322aa73d9995bde91a5859b13acfbf79"
+    },
+    {
+      "path": "tests/__pycache__/test_jobs.cpython-313-pytest-9.0.2.pyc",
+      "sha256": "84af08c92f0628a506f8ed852d75d02fc3cc3285e01e2c3989ef12fa3683f2db"
+    },
+    {
+      "path": "tests/__pycache__/test_memory.cpython-313-pytest-9.0.2.pyc",
+      "sha256": "cbb41653c8abd636e2e64835e82ce1ebf01f84d63e17cf4b99412f89d909cb91"
+    },
+    {
+      "path": "tests/__pycache__/test_ollama_client.cpython-313-pytest-9.0.2.pyc",
+      "sha256": "be2291eefe74d0a55d4a427485e1f398ae667700f6bfae6aeb2ff31c11d75526"
+    },
+    {
+      "path": "tests/__pycache__/test_pipeline.cpython-313-pytest-9.0.2.pyc",
+      "sha256": "3492f1daf58c3361a867aaf5bede2142698053d6e6eecab201d2a02baa4b0c17"
+    },
+    {
+      "path": "tests/__pycache__/test_planner.cpython-313-pytest-9.0.2.pyc",
+      "sha256": "642f303d06ed5d708924076aa47957ac63b5ba708641f38fecfbf0adc95a033a"
+    },
+    {
+      "path": "tests/__pycache__/test_review.cpython-313-pytest-9.0.2.pyc",
+      "sha256": "c587971ca6eb081252333bf4ed05aaf2542969031eaaab89cf8d63dae2fe8ccb"
+    },
+    {
+      "path": "tests/__pycache__/test_story_state_api.cpython-313-pytest-9.0.2.pyc",
+      "sha256": "b306267c3b9d7d62fa9214fb61a3b1d6ec5c88a9c731d5ee4f7c022003cc231a"
+    },
+    {
+      "path": "tests/__pycache__/test_video_adapter.cpython-313-pytest-9.0.2.pyc",
+      "sha256": "9b9750e308e973adad0351be52a129e4a3f92c9a93806b3773646f7833bddb07"
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "8a38f886adf26ac6ec99ca271a430278197a895edb72509bf39bd97506a1876f"
+    },
+    {
+      "path": "tests/helpers.py",
+      "sha256": "2a733b591bf70bbc74423afb6da6aa32c681fd13dcf8e78b4525048991b2c8e2"
+    },
+    {
+      "path": "tests/test_api.py",
+      "sha256": "cb5be5b0b48f9a8c25224b74d905f4edf391c26f70fd76fa039afd140b6213e3"
+    },
+    {
+      "path": "tests/test_backup.py",
+      "sha256": "60db890f7d44515b1af396ee4d8d9f9565be50881b65995647a8bd3243520ad7"
+    },
+    {
+      "path": "tests/test_intelligence.py",
+      "sha256": "6fd4926c8c4f92f71a60950c9216d8ef53ebbd30094c3788fab6fdb22d89e561"
+    },
+    {
+      "path": "tests/test_jobs.py",
+      "sha256": "7bf6f4ec350a81eb7e5819cf2bb2029cfc83ec2ac58b14d8bf38c76ca42a351b"
+    },
+    {
+      "path": "tests/test_memory.py",
+      "sha256": "22c557ea3abdb760cacc840388656f779ab745ff15a5c7a27b757f32bae4c2f2"
+    },
+    {
+      "path": "tests/test_ollama_client.py",
+      "sha256": "39b9934f4be8b5e9834becfc24c8d5da2f2c27638c13c314bbe43a4d823e2a1b"
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "sha256": "7622e36c8ed9553bb73840d10cfce0c32e6837107fe6677f95265d1d70d72fc2"
+    },
+    {
+      "path": "tests/test_planner.py",
+      "sha256": "60b32585257b29ca0c828d4982b018b2c9f38c73f17583e5c779ecd0b4e867a1"
+    },
+    {
+      "path": "tests/test_review.py",
+      "sha256": "1f5982ea5aafde5308dab97a4cddfe963925217b7062930a2b8934207c88f1c6"
+    },
+    {
+      "path": "tests/test_story_state_api.py",
+      "sha256": "f34223dc04bf063c2dd41cc967377897c6deace5dc8fbfedf8ddc100fa2cd836"
+    },
+    {
+      "path": "tests/test_video_adapter.py",
+      "sha256": "610873226b5856eab94efb38fb5915e38789d66d66219183a9d5b4a8b5645e60"
+    },
+    {
+      "path": "workflows/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

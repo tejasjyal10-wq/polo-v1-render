@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: polo-v1
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: POLO_API_TOKEN
+        sync: false
+      - key: POLO_DATABASE_PATH
+        value: /tmp/polo.sqlite3
+      - key: POLO_DEEP_BRAIN_ENABLED
+        value: "false"
+      - key: POLO_MAX_JOB_ATTEMPTS
+        value: "3"
+      - key: POLO_WORKER_POLL_SECONDS
+        value: "2"
+      - key: OLLAMA_URL
+        sync: false
+      - key: POLO_MODEL
+        value: qwen3.5:4b
+      - key: POLO_MODEL_TIMEOUT
+        value: "180"
+      - key: COMFYUI_URL
+        sync: false
+      - key: COMFYUI_WORKFLOW
+        value: workflows/video_api_workflow.json
+      - key: POLO_VIDEO_OUTPUT_DIR
+        value: /tmp/outputs
+      - key: POLO_VIDEO_TIMEOUT
+        value: "1800"
+      - key: POLO_RENDER_RETRY_ATTEMPTS
+        value: "3"
+      - key: POLO_RENDER_RETRY_BASE_SECONDS
+        value: "1"

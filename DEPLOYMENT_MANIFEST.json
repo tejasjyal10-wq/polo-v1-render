@@ -1,0 +1,11 @@
+{
+  "source_archive": "POLO_AI_v1_0_0_FINAL(1).zip",
+  "source_sha256": "d7e4c5bffbdaa198d9785cb75654d3c6465548b3afef131f79bef5220efaf2e6",
+  "package": "POLO v1.0.0 Render deployment package",
+  "original_release_modified": false,
+  "added_files": [
+    "Dockerfile",
+    "render.yaml",
+    "DEPLOYMENT_NOTES.md"
+  ]
+}
