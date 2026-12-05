@@ -1,0 +1,46 @@
+"""Environment-backed configuration for POLO AI."""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
+@dataclass(frozen=True)
+class Settings:
+    app_name: str = "POLO AI"
+    app_version: str = "0.9.0"
+    database_path: str = os.getenv("POLO_DATABASE_PATH", "data/polo.sqlite3")
+    api_token: str = os.getenv("POLO_API_TOKEN", "").strip()
+    ollama_url: str = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
+    ollama_model: str = os.getenv("POLO_MODEL", "qwen3.5:4b")
+    ollama_timeout_seconds: int = int(os.getenv("POLO_MODEL_TIMEOUT", "180"))
+    deep_brain_enabled: bool = _env_bool("POLO_DEEP_BRAIN_ENABLED", True)
+    worker_poll_seconds: float = float(os.getenv("POLO_WORKER_POLL_SECONDS", "2"))
+    max_job_attempts: int = int(os.getenv("POLO_MAX_JOB_ATTEMPTS", "3"))
+    comfyui_url: str = os.getenv("COMFYUI_URL", "http://127.0.0.1:8188")
+    comfyui_workflow: str = os.getenv("COMFYUI_WORKFLOW", "workflows/video_api_workflow.json")
+    video_output_dir: str = os.getenv("POLO_VIDEO_OUTPUT_DIR", "outputs")
+    video_job_timeout_seconds: int = int(os.getenv("POLO_VIDEO_TIMEOUT", "1800"))
+    render_retry_attempts: int = int(os.getenv("POLO_RENDER_RETRY_ATTEMPTS", "3"))
+    render_retry_base_seconds: float = float(os.getenv("POLO_RENDER_RETRY_BASE_SECONDS", "1"))
+
+    def ensure_directories(self) -> None:
+        Path(self.database_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(self.video_output_dir).mkdir(parents=True, exist_ok=True)
+
+
+settings = Settings()
