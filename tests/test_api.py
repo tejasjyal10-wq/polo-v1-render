@@ -159,3 +159,49 @@ def test_api_token_auth_is_disabled_when_unconfigured(tmp_path):
     response = client.get("/api/v1/diagnostics")
     assert response.status_code == 200
     assert response.json()["api_token_auth_enabled"] is False
+
+
+def test_kira_diagnostics_and_chat(monkeypatch, tmp_path):
+    import polo.api as api_module
+
+    class FakeKira:
+        def __init__(self, *_args, **_kwargs):
+            self.configured = True
+
+        def chat(self, message, max_tokens=400):
+            assert message == "Classify this short note."
+            assert max_tokens == 120
+            return "classification: note"
+
+    monkeypatch.setattr(api_module, "KiraClient", FakeKira)
+    db = str(tmp_path / "kira.sqlite3")
+    client = TestClient(create_app(db, PoloPlanner(MemoryStore(db), None)))
+    diagnostics = client.get("/api/v1/kira/diagnostics")
+    assert diagnostics.status_code == 200
+    assert diagnostics.json()["name"] == "KIRA"
+    response = client.post("/api/v1/kira/chat", json={
+        "message": "Classify this short note.",
+        "max_tokens": 120,
+    })
+    assert response.status_code == 200
+    assert response.json()["name"] == "KIRA"
+    assert response.json()["response"] == "classification: note"
+
+
+def test_kira_chat_reports_unconfigured_provider(monkeypatch, tmp_path):
+    import polo.api as api_module
+    from polo.kira import KiraError
+
+    class MissingKira:
+        def __init__(self, *_args, **_kwargs):
+            pass
+
+        def chat(self, *_args, **_kwargs):
+            raise KiraError("KIRA is not configured.")
+
+    monkeypatch.setattr(api_module, "KiraClient", MissingKira)
+    db = str(tmp_path / "kira-missing.sqlite3")
+    client = TestClient(create_app(db, PoloPlanner(MemoryStore(db), None)))
+    response = client.post("/api/v1/kira/chat", json={"message": "Hello KIRA"})
+    assert response.status_code == 503
+    assert "not configured" in response.json()["detail"]
