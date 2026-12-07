@@ -12,8 +12,9 @@ from fastapi.responses import JSONResponse
 from .config import settings
 from .memory import ContinuityConflict, MemoryStore
 from .ollama_client import OllamaClient, LocalModelError
+from .kira import KiraClient, KiraError
 from .planner import PoloPlanner
-from .schemas import CharacterCreate, MemoryNoteCreate, PlanRequest, VideoSceneRequest
+from .schemas import CharacterCreate, KiraChatRequest, MemoryNoteCreate, PlanRequest, VideoSceneRequest
 from .video.comfyui import ComfyUIEngine
 
 
@@ -86,6 +87,39 @@ def create_app(database_path: str | None = None, planner: PoloPlanner | None = N
                 "worker_required_for_queued_jobs": True,
                 "api_token_auth_enabled": bool(app.state.api_token),
             }
+
+    @app.get("/api/v1/kira/diagnostics")
+    def kira_diagnostics() -> dict:
+        client = KiraClient(
+            settings.kira_api_base_url,
+            settings.kira_api_key,
+            settings.kira_model,
+            settings.kira_timeout_seconds,
+        )
+        return {
+            "ok": True,
+            "name": "KIRA",
+            "role": "POLO AI small language model",
+            "configured": client.configured,
+            "provider": "Hugging Face Inference Providers",
+            "model": settings.kira_model,
+            "endpoint_configured": bool(settings.kira_api_base_url),
+            "api_key_configured": bool(settings.kira_api_key),
+        }
+
+    @app.post("/api/v1/kira/chat")
+    def kira_chat(request: KiraChatRequest) -> dict:
+        client = KiraClient(
+            settings.kira_api_base_url,
+            settings.kira_api_key,
+            settings.kira_model,
+            settings.kira_timeout_seconds,
+        )
+        try:
+            answer = client.chat(request.message, request.max_tokens)
+            return {"ok": True, "name": "KIRA", "model": settings.kira_model, "response": answer}
+        except KiraError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     @app.get("/api/v1/video/diagnostics")
     def video_diagnostics() -> dict:

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: polo-v1
+    name: polo-ai-v2
     runtime: docker
     plan: free
     healthCheckPath: /health
@@ -15,14 +15,16 @@ services:
         value: "3"
       - key: POLO_WORKER_POLL_SECONDS
         value: "2"
-      - key: OLLAMA_URL
-        sync: false
       - key: POLO_MODEL
         value: qwen3.5:4b
       - key: POLO_MODEL_TIMEOUT
         value: "180"
-      - key: COMFYUI_URL
-        sync: false
+      - key: KIRA_API_BASE_URL
+        value: https://router.huggingface.co/v1
+      - key: KIRA_MODEL
+        value: Qwen/Qwen2.5-1.5B-Instruct
+      - key: KIRA_TIMEOUT_SECONDS
+        value: "45"
       - key: COMFYUI_WORKFLOW
         value: workflows/video_api_workflow.json
       - key: POLO_VIDEO_OUTPUT_DIR
