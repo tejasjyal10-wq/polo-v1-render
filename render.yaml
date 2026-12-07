@@ -21,8 +21,6 @@ services:
         value: qwen3.5:4b
       - key: POLO_MODEL_TIMEOUT
         value: "180"
-      - key: KIRA_API_KEY
-        sync: false
       - key: KIRA_API_BASE_URL
         value: https://router.huggingface.co/v1
       - key: KIRA_MODEL
