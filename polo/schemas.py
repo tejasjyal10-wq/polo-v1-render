@@ -88,6 +88,11 @@ class CharacterCreate(StrictModel):
     allow_identity_update: bool = False
 
 
+class KiraChatRequest(StrictModel):
+    message: str = Field(min_length=1, max_length=4000)
+    max_tokens: int = Field(default=400, ge=32, le=800)
+
+
 class MemoryNoteCreate(StrictModel):
     note: str = Field(min_length=3, max_length=2000)
 
