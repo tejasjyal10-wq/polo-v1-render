@@ -15,8 +15,6 @@ services:
         value: "3"
       - key: POLO_WORKER_POLL_SECONDS
         value: "2"
-      - key: OLLAMA_URL
-        sync: false
       - key: POLO_MODEL
         value: qwen3.5:4b
       - key: POLO_MODEL_TIMEOUT
@@ -27,8 +25,6 @@ services:
         value: Qwen/Qwen2.5-1.5B-Instruct
       - key: KIRA_TIMEOUT_SECONDS
         value: "45"
-      - key: COMFYUI_URL
-        sync: false
       - key: COMFYUI_WORKFLOW
         value: workflows/video_api_workflow.json
       - key: POLO_VIDEO_OUTPUT_DIR
