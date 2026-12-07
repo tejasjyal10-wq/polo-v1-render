@@ -13,7 +13,7 @@ from .config import settings
 from .memory import ContinuityConflict, MemoryStore
 from .ollama_client import OllamaClient, LocalModelError
 from .planner import PoloPlanner
-from .schemas import CharacterCreate, MemoryNoteCreate, PlanRequest, VideoSceneRequest
+from .schemas import CharacterCreate, KiraChatRequest, MemoryNoteCreate, PlanRequest, VideoSceneRequest
 from .video.comfyui import ComfyUIEngine
 
 
