@@ -286,7 +286,7 @@ The automated suite tests the planner, World Bible review, repeated-scene/action
 
 ## Scope and limitations
 
-POLO v1.0.0 orchestrates local story planning, World Bible continuity, scene-aware prompt construction, model-ready ComfyUI workflow bindings, retryable renders and optional clip assembly; it is not a trained foundation model and it does not train model weights. Ollama supplies the local language-model inference. ComfyUI supplies the optional local video execution runtime. The project does not remove the hardware, model-license, disk-space or inference-time requirements of those components.
+POLO v1.1 orchestrates chunked KIRA-backed story planning (or optional local Ollama inference), World Bible continuity, scene-aware prompt construction, model-ready ComfyUI workflow bindings, retryable renders and optional clip assembly. KIRA uses a configured external OpenAI-compatible inference provider and model; it is not a trained foundation model and it does not train model weights. ComfyUI supplies the optional video execution runtime. Provider availability, usage quotas and pricing, model licences, disk space and inference time still apply.
 
 ## Where the AI runs
 
