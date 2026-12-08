@@ -61,6 +61,29 @@ These are software, planning and workflow-integration improvements. v0.6 does no
 8. **Persistent render jobs:** single-scene render requests use the same durable queue and worker as story planning; a long render does not block the browser request.
 9. **Self-hosted video adapter:** `polo/video/comfyui.py` can submit a ComfyUI API workflow and download the produced video file. This is an adapter, not a bundled video model or a preconfigured LTX workflow.
 
+## POLO as a production story planner (v1.1)
+
+POLO can use KIRA as its primary cloud planner through `POLO_PLANNER_PROVIDER=kira`. The KIRA planner is deliberately chunked:
+
+1. One bounded response creates the story summary, character/world bible and short scene outline.
+2. Each scene is generated in its own bounded response using the shared bible and neighboring scene context.
+3. If one response is truncated or invalid, POLO retries only that segment.
+4. The completed structured plan is checked by the existing Pydantic schema and review council before it is saved or returned.
+
+Configure these Render environment variables:
+
+- `POLO_DEEP_BRAIN_ENABLED=true`
+- `POLO_PLANNER_PROVIDER=kira`
+- `KIRA_API_KEY` (or `HF_TOKEN`) as a private secret
+- `KIRA_PLAN_BLUEPRINT_TOKENS=800`
+- `KIRA_PLAN_SCENE_TOKENS=700`
+
+The KIRA output limits are capped at 800 tokens per request. This prevents a single whole-story completion from hitting a large-output cutoff; it does **not** remove Hugging Face/provider quotas, model availability limits or hosting costs. The plan endpoint is synchronous; a long multi-scene plan can take longer than a single chat request.
+
+`GET /api/v1/diagnostics` now reports the selected planner provider, whether the planner is ready, and whether KIRA has a configured key. A response with `selected_planner_provider=quick_fallback` means AI planning is not currently connected and POLO used its labelled deterministic fallback.
+
+For StoryForge integration, set `POLO_API_BASE_URL` and `POLO_API_TOKEN` in the StoryForge service. The token must exactly match POLO's `POLO_API_TOKEN`. Never commit either secret into GitHub or put it in browser-side code.
+
 ## Requirements
 
 - Python 3.11 or newer.
