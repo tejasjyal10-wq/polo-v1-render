@@ -37,6 +37,7 @@ class PlanningResult:
     fallback_used: bool
     reviewers: list[dict[str, Any]]
     warnings: list[str]
+    planner_provider: str = "unknown"
 
 
 class PlanningFailure(RuntimeError):
@@ -119,6 +120,10 @@ class PoloPlanner:
             fallback_used=fallback_used,
             reviewers=[report.as_dict() for report in reports],
             warnings=warnings,
+            planner_provider=(
+                str(getattr(self.model_client, "provider_name", "ollama"))
+                if not fallback_used else "quick_fallback"
+            ),
         )
         self.memory.save_plan(req.project_id, {**result.plan, "_polo": {
             "planner_mode": result.planner_mode,
