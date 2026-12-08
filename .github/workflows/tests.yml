@@ -3,6 +3,7 @@ name: POLO tests
 on:
   push:
     branches:
+      - main
       - polo-v2-development
   pull_request:
     branches:
