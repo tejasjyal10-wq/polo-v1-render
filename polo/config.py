@@ -22,9 +22,10 @@ def _env_bool(name: str, default: bool) -> bool:
 @dataclass(frozen=True)
 class Settings:
     app_name: str = "POLO AI"
-    app_version: str = "0.9.0"
+    app_version: str = "1.1.0"
     database_path: str = os.getenv("POLO_DATABASE_PATH", "data/polo.sqlite3")
     api_token: str = os.getenv("POLO_API_TOKEN", "").strip()
+    planner_provider: str = os.getenv("POLO_PLANNER_PROVIDER", "auto").strip().lower()
     ollama_url: str = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
     ollama_model: str = os.getenv("POLO_MODEL", "qwen3.5:4b")
     ollama_timeout_seconds: int = int(os.getenv("POLO_MODEL_TIMEOUT", "180"))
@@ -32,6 +33,8 @@ class Settings:
     kira_api_key: str = os.getenv("KIRA_API_KEY", os.getenv("HF_TOKEN", "")).strip()
     kira_model: str = os.getenv("KIRA_MODEL", "Qwen/Qwen2.5-1.5B-Instruct")
     kira_timeout_seconds: int = int(os.getenv("KIRA_TIMEOUT_SECONDS", "45"))
+    kira_blueprint_tokens: int = min(800, max(256, int(os.getenv("KIRA_PLAN_BLUEPRINT_TOKENS", "800"))))
+    kira_scene_tokens: int = min(800, max(256, int(os.getenv("KIRA_PLAN_SCENE_TOKENS", "700"))))
     deep_brain_enabled: bool = _env_bool("POLO_DEEP_BRAIN_ENABLED", True)
     worker_poll_seconds: float = float(os.getenv("POLO_WORKER_POLL_SECONDS", "2"))
     max_job_attempts: int = int(os.getenv("POLO_MAX_JOB_ATTEMPTS", "3"))
