@@ -30,7 +30,7 @@ services:
       - key: KIRA_API_BASE_URL
         value: https://router.huggingface.co/v1
       - key: KIRA_MODEL
-        value: Qwen/Qwen2.5-1.5B-Instruct
+        value: Qwen/Qwen3.5-9B:cheapest
       - key: KIRA_TIMEOUT_SECONDS
         value: "45"
       - key: COMFYUI_WORKFLOW
