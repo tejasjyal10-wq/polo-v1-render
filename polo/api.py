@@ -16,6 +16,7 @@ from .memory import ContinuityConflict, MemoryStore
 from .ollama_client import OllamaClient, LocalModelError
 from .kira import KiraClient, KiraError
 from .planner import PoloPlanner
+from .service import build_planner, selected_planner_provider
 from .schemas import CharacterCreate, KiraChatRequest, MemoryNoteCreate, PlanRequest, VideoSceneRequest
 from .video.comfyui import ComfyUIEngine
 from .video.inspector import inspect_video, VideoInspectionError
@@ -48,8 +49,7 @@ def create_app(database_path: str | None = None, planner: PoloPlanner | None = N
 
     def get_planner() -> PoloPlanner:
         if app.state.planner is None:
-            model = OllamaClient(settings.ollama_url, settings.ollama_model, settings.ollama_timeout_seconds)
-            app.state.planner = PoloPlanner(memory, model, settings.deep_brain_enabled)
+            app.state.planner = build_planner(db_path, memory=memory)
         return app.state.planner
 
     @app.get("/health")
@@ -70,22 +70,38 @@ def create_app(database_path: str | None = None, planner: PoloPlanner | None = N
         try:
             model = OllamaClient(settings.ollama_url, settings.ollama_model, min(settings.ollama_timeout_seconds, 5))
             models = model.list_models()
+            active_planner = get_planner()
+            provider = selected_planner_provider(active_planner.model_client)
             return {
                 "ok": True,
                 "deep_brain_enabled": settings.deep_brain_enabled,
+                "configured_planner_provider": settings.planner_provider,
+                "selected_planner_provider": provider,
+                "planner_ready": active_planner.model_client is not None,
                 "ollama_available": True,
                 "configured_model": settings.ollama_model,
                 "configured_model_installed": settings.ollama_model in models,
                 "installed_models": models,
+                "kira_configured": bool(settings.kira_api_key),
+                "kira_model": settings.kira_model,
+                "kira_chunked_planning": True,
                 "worker_required_for_queued_jobs": True,
                 "api_token_auth_enabled": bool(app.state.api_token),
             }
         except LocalModelError as exc:
+            active_planner = get_planner()
+            provider = selected_planner_provider(active_planner.model_client)
             return {
                 "ok": True,
                 "deep_brain_enabled": settings.deep_brain_enabled,
+                "configured_planner_provider": settings.planner_provider,
+                "selected_planner_provider": provider,
+                "planner_ready": active_planner.model_client is not None,
                 "ollama_available": False,
                 "configured_model": settings.ollama_model,
+                "kira_configured": bool(settings.kira_api_key),
+                "kira_model": settings.kira_model,
+                "kira_chunked_planning": True,
                 "warning": str(exc),
                 "worker_required_for_queued_jobs": True,
                 "api_token_auth_enabled": bool(app.state.api_token),
@@ -175,8 +191,9 @@ def create_app(database_path: str | None = None, planner: PoloPlanner | None = N
                 "ok": True,
                 "plan": result.plan,
                 "polo": {
-                    "version": "1.0.0",
+                    "version": "1.1.0",
                     "planner_mode": result.planner_mode,
+                    "planner_provider": result.planner_provider,
                     "repair_attempts": result.repair_attempts,
                     "fallback_used": result.fallback_used,
                     "reviewers": result.reviewers,
