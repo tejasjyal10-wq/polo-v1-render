@@ -127,6 +127,7 @@ class PoloPlanner:
         )
         self.memory.save_plan(req.project_id, {**result.plan, "_polo": {
             "planner_mode": result.planner_mode,
+            "planner_provider": result.planner_provider,
             "repair_attempts": result.repair_attempts,
             "fallback_used": result.fallback_used,
         }})
