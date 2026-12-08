@@ -219,6 +219,14 @@ The API saves the request and returns a job ID. The worker submits the prompt to
 
 To make an intentional canon change, pass `allow_identity_update: true` with the character update. Without that explicit flag, POLO returns HTTP 409 when an existing character's identity details are changed.
 
+## Video Intelligence V1
+
+POLO exposes `POST /api/v1/video/inspect` for uploaded MP4, WebM, MOV or MKV renders (maximum 100 MB). The first inspector version uses FFprobe for stream metadata and FFmpeg's `blackdetect` and `freezedetect` filters to flag likely blank intervals and prolonged frozen frames. The temporary upload is deleted after inspection.
+
+This is a **technical quality check**, not full visual understanding. It cannot yet verify whether characters perform the intended actions, whether a phone is picked up or dropped correctly, whether a vehicle interaction is coherent, or whether expressions match the story. The response explicitly sets `semantic_analysis_available: false` so StoryForge does not mistake technical checks for semantic approval. A vision-capable temporal-analysis adapter is the next milestone.
+
+Install FFmpeg and FFprobe on the POLO host for frame-level technical checks. If FFmpeg is missing but FFprobe is installed, metadata inspection still works and the response reports that black/freeze scans were skipped.
+
 ## ComfyUI video adapter
 
 The adapter runs a submitted scene prompt through a ComfyUI workflow exported in API format. The workflow file can contain string placeholders where you want POLO to insert values:

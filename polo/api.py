@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import sqlite3
 import hmac
+import tempfile
+from pathlib import Path
 
 from starlette.middleware.base import BaseHTTPMiddleware
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, File, UploadFile
 from fastapi.responses import JSONResponse
 
 from .config import settings
@@ -16,6 +18,7 @@ from .kira import KiraClient, KiraError
 from .planner import PoloPlanner
 from .schemas import CharacterCreate, KiraChatRequest, MemoryNoteCreate, PlanRequest, VideoSceneRequest
 from .video.comfyui import ComfyUIEngine
+from .video.inspector import inspect_video, VideoInspectionError
 
 
 def create_app(database_path: str | None = None, planner: PoloPlanner | None = None) -> FastAPI:
@@ -132,6 +135,37 @@ def create_app(database_path: str | None = None, planner: PoloPlanner | None = N
         result = engine.diagnostics()
         result["ok"] = bool(result.get("comfyui_available") and result.get("workflow_exists"))
         return result
+
+    @app.post("/api/v1/video/inspect")
+    def inspect_generated_video(file: UploadFile = File(...)) -> dict:
+        """Inspect an uploaded render for technical defects; semantic review is not yet enabled."""
+        allowed_types = {"video/mp4", "video/webm", "video/quicktime", "application/octet-stream"}
+        if file.content_type and file.content_type.lower() not in allowed_types:
+            raise HTTPException(status_code=415, detail="Upload an MP4, WebM or MOV video.")
+        suffix = Path(file.filename or "upload.mp4").suffix.lower()
+        if suffix not in {".mp4", ".webm", ".mov", ".mkv"}:
+            suffix = ".mp4"
+        temporary_path = None
+        total = 0
+        try:
+            with tempfile.NamedTemporaryFile(prefix="polo-inspect-", suffix=suffix, delete=False) as temporary:
+                temporary_path = Path(temporary.name)
+                while True:
+                    chunk = file.file.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    total += len(chunk)
+                    if total > 100 * 1024 * 1024:
+                        raise HTTPException(status_code=413, detail="Video exceeds the 100 MB V1 upload limit.")
+                    temporary.write(chunk)
+            return inspect_video(temporary_path)
+        except VideoInspectionError as exc:
+            status = 503 if "FFprobe is unavailable" in str(exc) else 422
+            raise HTTPException(status_code=status, detail=str(exc)) from exc
+        finally:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
+            file.file.close()
 
     @app.post("/api/v1/plan")
     def plan_story(request: PlanRequest) -> dict:
