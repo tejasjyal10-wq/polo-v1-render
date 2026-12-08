@@ -80,7 +80,7 @@ def test_health_diagnostics_and_missing_job_contract(tmp_path):
     client = TestClient(create_app(db, PoloPlanner(MemoryStore(db), None)))
     health = client.get("/health")
     assert health.status_code == 200
-    assert health.json()["version"] == "1.0.0"
+    assert health.json()["version"] == "1.1.0"
     diagnostics = client.get("/api/v1/diagnostics")
     assert diagnostics.status_code == 200
     assert diagnostics.json()["worker_required_for_queued_jobs"] is True
