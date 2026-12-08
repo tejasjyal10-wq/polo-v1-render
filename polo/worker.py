@@ -43,6 +43,7 @@ class PlanWorker:
                     "plan": result.plan,
                     "polo": {
                         "planner_mode": result.planner_mode,
+                        "planner_provider": result.planner_provider,
                         "repair_attempts": result.repair_attempts,
                         "fallback_used": result.fallback_used,
                         "reviewers": result.reviewers,
@@ -83,6 +84,7 @@ class PlanWorker:
             payload["plan"] = plan_data
             payload["planner_metadata"] = {
                 "planner_mode": planned.planner_mode,
+                "planner_provider": planned.planner_provider,
                 "repair_attempts": planned.repair_attempts,
                 "fallback_used": planned.fallback_used,
                 "reviewers": planned.reviewers,
