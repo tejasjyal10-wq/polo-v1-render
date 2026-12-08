@@ -26,7 +26,7 @@ def create_app(database_path: str | None = None, planner: PoloPlanner | None = N
     db_path = database_path or settings.database_path
     memory = planner.memory if planner is not None else MemoryStore(db_path)
     active_planner = planner
-    app = FastAPI(title="POLO AI", version="1.0.0", description="Local-first story intelligence, continuity, project backup/restore and protected API")
+    app = FastAPI(title="POLO AI", version="1.1.0", description="Local-first story intelligence, continuity, project backup/restore and protected API")
     app.state.api_token = settings.api_token
 
     class ApiTokenMiddleware(BaseHTTPMiddleware):
@@ -61,9 +61,9 @@ def create_app(database_path: str | None = None, planner: PoloPlanner | None = N
         if not database_ready:
             return JSONResponse(
                 status_code=503,
-                content={"ok": False, "app": "POLO AI", "version": "1.0.0", "database": "unavailable"},
+                content={"ok": False, "app": "POLO AI", "version": "1.1.0", "database": "unavailable"},
             )
-        return {"ok": True, "app": "POLO AI", "version": "1.0.0", "database": "ready"}
+        return {"ok": True, "app": "POLO AI", "version": "1.1.0", "database": "ready"}
 
     @app.get("/api/v1/diagnostics")
     def diagnostics() -> dict:
