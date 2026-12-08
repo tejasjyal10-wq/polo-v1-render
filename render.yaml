@@ -10,7 +10,15 @@ services:
       - key: POLO_DATABASE_PATH
         value: /tmp/polo.sqlite3
       - key: POLO_DEEP_BRAIN_ENABLED
-        value: "false"
+        value: "true"
+      - key: POLO_PLANNER_PROVIDER
+        value: kira
+      - key: KIRA_API_KEY
+        sync: false
+      - key: KIRA_PLAN_BLUEPRINT_TOKENS
+        value: "800"
+      - key: KIRA_PLAN_SCENE_TOKENS
+        value: "700"
       - key: POLO_MAX_JOB_ATTEMPTS
         value: "3"
       - key: POLO_WORKER_POLL_SECONDS
