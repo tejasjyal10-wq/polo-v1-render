@@ -31,7 +31,7 @@ class Settings:
     ollama_timeout_seconds: int = int(os.getenv("POLO_MODEL_TIMEOUT", "180"))
     kira_api_base_url: str = os.getenv("KIRA_API_BASE_URL", "https://router.huggingface.co/v1").rstrip("/")
     kira_api_key: str = (os.getenv("KIRA_API_KEY") or os.getenv("HF_TOKEN", "")).strip()
-    kira_model: str = os.getenv("KIRA_MODEL", "Qwen/Qwen2.5-1.5B-Instruct")
+    kira_model: str = os.getenv("KIRA_MODEL", "Qwen/Qwen3.5-9B:cheapest")
     kira_timeout_seconds: int = int(os.getenv("KIRA_TIMEOUT_SECONDS", "45"))
     kira_blueprint_tokens: int = min(800, max(256, int(os.getenv("KIRA_PLAN_BLUEPRINT_TOKENS", "800"))))
     kira_scene_tokens: int = min(800, max(256, int(os.getenv("KIRA_PLAN_SCENE_TOKENS", "700"))))
